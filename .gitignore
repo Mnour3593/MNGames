@@ -12,3 +12,4 @@ firebase-service-account.json
 
 # Local only
 .github/
+.idea/
