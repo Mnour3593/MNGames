@@ -1,19 +1,21 @@
 import { useState } from 'react';
-import { Link as RouterLink, Navigate, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Alert, Box, Button, Container, Stack, TextField, Typography } from '@mui/material';
 import { useAuth } from '../context/AuthContext';
 
 export default function AuthPage({ mode }) {
   const isRegister = mode === 'register';
   const { user, login, register } = useAuth();
+  const location = useLocation();
   const navigate = useNavigate();
+  const returnTo = location.state?.from?.pathname || '/';
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to={returnTo} replace />;
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -26,7 +28,7 @@ export default function AuthPage({ mode }) {
       } else {
         await login(email, password);
       }
-      navigate('/');
+      navigate(returnTo, { replace: true });
     } catch (requestError) {
       setError(requestError.response?.data?.message || requestError.message || 'Authentication failed.');
     } finally {

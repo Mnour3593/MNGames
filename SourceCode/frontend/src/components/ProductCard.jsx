@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AddShoppingCart } from '@mui/icons-material';
 import { Button, Card, CardContent, CardMedia, Stack, Typography } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import StockBadge from './StockBadge';
 
@@ -46,7 +47,12 @@ export default function ProductCard({ product }) {
         </Stack>
       )}
       <CardContent sx={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 1.25 }}>
-        <Typography variant="h6" component="h2" sx={{ fontSize: '1rem', fontWeight: 650 }}>
+        <Typography
+          component={RouterLink}
+          to={`/products/${product.id}`}
+          variant="h6"
+          sx={{ color: 'text.primary', fontSize: '1rem', fontWeight: 650, textDecoration: 'none' }}
+        >
           {product.title}
         </Typography>
         <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>

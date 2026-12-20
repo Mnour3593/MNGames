@@ -22,23 +22,41 @@ export function CartProvider({ children }) {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(nextItems));
   };
 
-  const addItem = (product) => {
+  const addItem = (product, quantity = 1) => {
     const existing = items.find((item) => item.id === product.id);
+    if (product.stockQuantity <= 0) return;
+
     const nextItems = existing
       ? items.map((item) => (
         item.id === product.id
-          ? { ...item, quantity: Math.min(item.quantity + 1, product.stockQuantity) }
+          ? { ...item, ...product, quantity: Math.min(item.quantity + quantity, product.stockQuantity) }
           : item
       ))
-      : [...items, { ...product, quantity: 1 }];
+      : [...items, { ...product, quantity: Math.min(quantity, product.stockQuantity) }];
 
     persist(nextItems);
+  };
+
+  const updateQuantity = (productId, quantity) => {
+    const item = items.find((cartItem) => cartItem.id === productId);
+    if (!item) return;
+
+    const nextQuantity = Math.max(1, Math.min(Number(quantity) || 1, item.stockQuantity));
+    persist(items.map((cartItem) => (
+      cartItem.id === productId ? { ...cartItem, quantity: nextQuantity } : cartItem
+    )));
+  };
+
+  const removeItem = (productId) => {
+    persist(items.filter((item) => item.id !== productId));
   };
 
   const value = useMemo(() => ({
     items,
     itemCount: items.reduce((total, item) => total + item.quantity, 0),
     addItem,
+    updateQuantity,
+    removeItem,
     clearCart: () => persist([]),
   }), [items]);
 

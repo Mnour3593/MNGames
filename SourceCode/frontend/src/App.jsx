@@ -1,12 +1,22 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Alert, Box, CircularProgress, CssBaseline } from '@mui/material';
 import { isFirebaseConfigured } from './firebase';
 import Navbar from './components/Navbar';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import StorefrontPage from './pages/StorefrontPage';
+import ProductDetailPage from './pages/ProductDetailPage';
+import CartPage from './pages/CartPage';
+import OrderHistoryPage from './pages/OrderHistoryPage';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+
+function ProtectedRoute({ children }) {
+  const { user } = useAuth();
+  const location = useLocation();
+
+  return user ? children : <Navigate to="/login" state={{ from: location }} replace />;
+}
 
 function AppRoutes() {
   const { loading } = useAuth();
@@ -29,6 +39,16 @@ function AppRoutes() {
       )}
       <Routes>
         <Route path="/" element={<StorefrontPage />} />
+        <Route path="/products/:id" element={<ProductDetailPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route
+          path="/orders"
+          element={(
+            <ProtectedRoute>
+              <OrderHistoryPage />
+            </ProtectedRoute>
+          )}
+        />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

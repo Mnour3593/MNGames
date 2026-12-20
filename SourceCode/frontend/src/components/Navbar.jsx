@@ -25,13 +25,12 @@ export default function Navbar() {
           >
             MN Games
           </Typography>
-          <Stack direction="row" spacing={2} sx={{ flex: 1 }}>
+          <Stack direction="row" spacing={1} sx={{ flex: 1 }}>
             <Button component={NavLink} to="/" color="inherit">Store</Button>
+            <Button component={NavLink} to="/cart" color="inherit">Cart ({itemCount})</Button>
+            {user && <Button component={NavLink} to="/orders" color="inherit">Orders</Button>}
           </Stack>
           <Stack direction="row" alignItems="center" spacing={1}>
-            <Typography variant="body2" color="text.secondary">
-              Cart ({itemCount})
-            </Typography>
             {user ? (
               <>
                 <Box component="span" sx={{ color: 'text.secondary', display: { xs: 'none', sm: 'inline' } }}>
