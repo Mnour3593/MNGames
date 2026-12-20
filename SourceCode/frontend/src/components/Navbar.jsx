@@ -29,6 +29,7 @@ export default function Navbar() {
             <Button component={NavLink} to="/" color="inherit">Store</Button>
             <Button component={NavLink} to="/cart" color="inherit">Cart ({itemCount})</Button>
             {user && <Button component={NavLink} to="/orders" color="inherit">Orders</Button>}
+            {user?.role === 'ADMIN' && <Button component={NavLink} to="/admin" color="inherit">Admin</Button>}
           </Stack>
           <Stack direction="row" alignItems="center" spacing={1}>
             {user ? (

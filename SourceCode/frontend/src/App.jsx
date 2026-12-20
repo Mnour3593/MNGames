@@ -8,6 +8,7 @@ import StorefrontPage from './pages/StorefrontPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import CartPage from './pages/CartPage';
 import OrderHistoryPage from './pages/OrderHistoryPage';
+import AdminPage from './pages/AdminPage';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 
@@ -16,6 +17,17 @@ function ProtectedRoute({ children }) {
   const location = useLocation();
 
   return user ? children : <Navigate to="/login" state={{ from: location }} replace />;
+}
+
+function AdminRoute({ children }) {
+  const { user } = useAuth();
+  const location = useLocation();
+
+  if (!user) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return user.role === 'ADMIN' ? children : <Navigate to="/" replace />;
 }
 
 function AppRoutes() {
@@ -47,6 +59,14 @@ function AppRoutes() {
             <ProtectedRoute>
               <OrderHistoryPage />
             </ProtectedRoute>
+          )}
+        />
+        <Route
+          path="/admin"
+          element={(
+            <AdminRoute>
+              <AdminPage />
+            </AdminRoute>
           )}
         />
         <Route path="/login" element={<LoginPage />} />
