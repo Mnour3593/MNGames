@@ -1,8 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   updateProfile,
 } from 'firebase/auth';
@@ -47,6 +49,12 @@ export function AuthProvider({ children }) {
     return syncUser();
   }, [syncUser]);
 
+  const loginWithGoogle = useCallback(async () => {
+    const credential = await signInWithPopup(auth, new GoogleAuthProvider());
+    setFirebaseUser(credential.user);
+    return syncUser();
+  }, [syncUser]);
+
   const register = useCallback(async (email, password, displayName) => {
     const credential = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(credential.user, { displayName });
@@ -65,9 +73,10 @@ export function AuthProvider({ children }) {
     user,
     loading,
     login,
+    loginWithGoogle,
     register,
     logout,
-  }), [firebaseUser, user, loading, login, register, logout]);
+  }), [firebaseUser, user, loading, login, loginWithGoogle, register, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
