@@ -481,7 +481,7 @@ export default function AdminPage() {
 
   return (
     <Container maxWidth="xl" sx={{ py: { xs: 4, md: 6 } }}>
-      <Typography variant="h4" component="h1" fontWeight={750} sx={{ mb: 3 }}>Admin</Typography>
+      <Typography variant="h4" component="h1" sx={{ mb: 3 }}>Admin</Typography>
       <Tabs
         value={tab}
         onChange={(_, value) => setTab(value)}

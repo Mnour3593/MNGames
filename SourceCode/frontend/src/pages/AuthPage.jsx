@@ -65,7 +65,7 @@ export default function AuthPage({ mode }) {
       <Box sx={{ backgroundColor: 'background.paper', border: '1px solid', borderColor: 'divider', borderRadius: 1, p: { xs: 3, sm: 5 } }}>
         <Stack component="form" spacing={2.5} onSubmit={handleSubmit}>
           <Box>
-            <Typography variant="h4" component="h1" fontWeight={750}>
+            <Typography variant="h4" component="h1">
               {isRegister ? 'Create your account' : 'Welcome back'}
             </Typography>
             <Typography color="text.secondary" sx={{ mt: 1 }}>

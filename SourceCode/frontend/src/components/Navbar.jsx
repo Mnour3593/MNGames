@@ -23,7 +23,7 @@ export default function Navbar() {
             variant="h6"
             sx={{ color: 'text.primary', fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap' }}
           >
-            MN Games
+            MNGames
           </Typography>
           <Stack direction="row" spacing={1} sx={{ flex: 1 }}>
             <Button component={NavLink} to="/" color="inherit">Store</Button>

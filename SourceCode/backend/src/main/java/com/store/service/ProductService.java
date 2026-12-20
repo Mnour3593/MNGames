@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 @Service
@@ -27,7 +28,7 @@ public class ProductService {
     @Transactional(readOnly = true)
     public List<ProductResponse> getProducts(String category, String search, String platform, String genre) {
         String normalizedCategory = category == null || category.isBlank() ? null : category.trim().toUpperCase();
-        String normalizedSearch = search == null ? "" : search.trim().toLowerCase();
+        String normalizedSearch = search == null ? "" : search.trim().toLowerCase(Locale.ROOT);
         String normalizedPlatform = platform == null || platform.isBlank() ? null : platform.trim();
         String normalizedGenre = genre == null || genre.isBlank() ? null : genre.trim();
         return productRepository.findAll().stream()
@@ -37,10 +38,7 @@ public class ProductService {
                 .filter(product -> normalizedGenre == null
                         || (product.getGenre() != null && product.getGenre().equalsIgnoreCase(normalizedGenre)))
                 .filter(product -> normalizedSearch.isEmpty()
-                        || product.getTitle().toLowerCase().contains(normalizedSearch)
-                        || (product.getDescription() != null && product.getDescription().toLowerCase().contains(normalizedSearch))
-                        || (product.getPlatform() != null && product.getPlatform().toLowerCase().contains(normalizedSearch))
-                        || (product.getGenre() != null && product.getGenre().toLowerCase().contains(normalizedSearch)))
+                        || product.getTitle().toLowerCase(Locale.ROOT).contains(normalizedSearch))
                 .map(ProductResponse::from)
                 .toList();
     }
