@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public record ProductCreateRequest(
         @NotBlank String title,
@@ -13,6 +14,13 @@ public record ProductCreateRequest(
         @NotBlank String category,
         @NotNull @DecimalMin(value = "0.01") BigDecimal price,
         @NotNull @Min(0) Integer stockQuantity,
-        String imageUrl
+        String imageUrl,
+        String platform,
+        String genre,
+        LocalDate releaseDate,
+        BigDecimal rating,
+        String bgImageUrl,
+        String screenshots,
+        String trailerUrl
 ) {
 }

@@ -55,6 +55,13 @@ export default function ProductCard({ product }) {
         >
           {product.title}
         </Typography>
+        {(product.platform || product.genre || product.rating != null) && (
+          <Typography variant="caption" color="text.secondary">
+            {[product.platform, product.genre, product.rating != null ? `IGDB ${Number(product.rating).toFixed(1)}` : null]
+              .filter(Boolean)
+              .join(' · ')}
+          </Typography>
+        )}
         <Stack direction="row" alignItems="center" justifyContent="space-between" gap={1}>
           <Typography variant="subtitle1" fontWeight={700}>
             {currency.format(Number(product.price))}

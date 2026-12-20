@@ -21,8 +21,10 @@ public class ProductController {
 
     @GetMapping
     public List<ProductResponse> getProducts(@RequestParam(required = false) String category,
-                                             @RequestParam(required = false) String search) {
-        return productService.getProducts(category, search);
+                                             @RequestParam(required = false) String search,
+                                             @RequestParam(required = false) String platform,
+                                             @RequestParam(required = false) String genre) {
+        return productService.getProducts(category, search, platform, genre);
     }
 
     @GetMapping("/{id}")

@@ -17,6 +17,13 @@ CREATE TABLE IF NOT EXISTS products (
     price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
     stock_quantity INT NOT NULL CHECK (stock_quantity >= 0),
     image_url VARCHAR(2048),
+    platform VARCHAR(60),
+    genre VARCHAR(60),
+    release_date DATE,
+    rating NUMERIC(3, 1),
+    bg_image_url VARCHAR(500),
+    screenshots TEXT,
+    trailer_url VARCHAR(500),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

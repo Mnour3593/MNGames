@@ -23,6 +23,10 @@ function formatDate(value) {
   return value ? new Date(value).toLocaleDateString() : '';
 }
 
+function formatReleaseDate(value) {
+  return value ? new Date(`${value}T00:00:00`).toLocaleDateString() : '';
+}
+
 export default function ProductDetailPage() {
   const { id } = useParams();
   const location = useLocation();
@@ -115,9 +119,20 @@ export default function ProductDetailPage() {
 
   const isGame = product.category === 'DIGITAL_GAME' || product.category === 'PHYSICAL_GAME';
   const imageRatio = isGame ? '2 / 3' : '4 / 3';
+  const screenshots = product.screenshots
+    ? product.screenshots.split(',').map((url) => url.trim()).filter(Boolean)
+    : [];
 
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
+      {product.bgImageUrl && (
+        <Box
+          component="img"
+          src={product.bgImageUrl}
+          alt=""
+          sx={{ display: 'block', width: '100%', maxHeight: 360, aspectRatio: '16 / 6', objectFit: 'cover', mb: { xs: 4, md: 6 }, border: '1px solid', borderColor: 'divider', borderRadius: 1 }}
+        />
+      )}
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 0.9fr) minmax(0, 1.1fr)' }, gap: { xs: 4, md: 7 }, alignItems: 'start' }}>
         {product.imageUrl && !imageFailed ? (
           <Box
@@ -140,7 +155,20 @@ export default function ProductDetailPage() {
           </Typography>
           <Typography variant="h5" fontWeight={700}>{currency.format(Number(product.price))}</Typography>
           <StockBadge stockQuantity={product.stockQuantity} />
+          {(product.platform || product.genre || product.releaseDate || product.rating != null) && (
+            <Stack direction="row" flexWrap="wrap" useFlexGap gap={1} divider={<Typography color="text.secondary">·</Typography>}>
+              {product.platform && <Typography color="text.secondary">{product.platform}</Typography>}
+              {product.genre && <Typography color="text.secondary">{product.genre}</Typography>}
+              {product.releaseDate && <Typography color="text.secondary">Released {formatReleaseDate(product.releaseDate)}</Typography>}
+              {product.rating != null && <Typography color="text.secondary">IGDB {Number(product.rating).toFixed(1)}</Typography>}
+            </Stack>
+          )}
           {product.description && <Typography color="text.secondary" sx={{ whiteSpace: 'pre-wrap' }}>{product.description}</Typography>}
+          {product.trailerUrl && (
+            <Button component="a" href={product.trailerUrl} target="_blank" rel="noreferrer" variant="outlined" sx={{ alignSelf: 'flex-start' }}>
+              Watch trailer
+            </Button>
+          )}
           <Stack direction="row" spacing={1.5} alignItems="center">
             <Button
               aria-label="Decrease quantity"
@@ -186,6 +214,24 @@ export default function ProductDetailPage() {
           </Button>
         </Stack>
       </Box>
+
+      {screenshots.length > 0 && (
+        <Box component="section" sx={{ mt: { xs: 6, md: 9 } }}>
+          <Typography variant="h4" component="h2" fontWeight={700} sx={{ mb: 3 }}>Screenshots</Typography>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2 }}>
+            {screenshots.map((url, index) => (
+              <Box
+                key={`${url}-${index}`}
+                component="img"
+                src={url}
+                alt={`${product.title} screenshot ${index + 1}`}
+                loading="lazy"
+                sx={{ display: 'block', width: '100%', aspectRatio: '16 / 9', objectFit: 'cover', backgroundColor: 'background.paper', border: '1px solid', borderColor: 'divider', borderRadius: 1 }}
+              />
+            ))}
+          </Box>
+        </Box>
+      )}
 
       <Box component="section" sx={{ mt: { xs: 6, md: 9 } }}>
         <Typography variant="h4" component="h2" fontWeight={700} sx={{ mb: 3 }}>Product Q&amp;A</Typography>

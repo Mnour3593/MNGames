@@ -16,6 +16,8 @@ const categories = [
 export default function StorefrontPage() {
   const [category, setCategory] = useState('');
   const [search, setSearch] = useState('');
+  const [platform, setPlatform] = useState('');
+  const [genre, setGenre] = useState('');
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -33,6 +35,8 @@ export default function StorefrontPage() {
           params: {
             ...(category ? { category } : {}),
             ...(search.trim() ? { search: search.trim() } : {}),
+            ...(platform.trim() ? { platform: platform.trim() } : {}),
+            ...(genre.trim() ? { genre: genre.trim() } : {}),
           },
           signal: controller.signal,
         });
@@ -52,7 +56,7 @@ export default function StorefrontPage() {
       active = false;
       controller.abort();
     };
-  }, [category, search]);
+  }, [category, genre, platform, search]);
 
   return (
     <Container maxWidth="xl" sx={{ py: { xs: 4, md: 6 } }}>
@@ -70,6 +74,20 @@ export default function StorefrontPage() {
         onChange={(event) => setSearch(event.target.value)}
         sx={{ maxWidth: 560, mb: 3 }}
       />
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 260px))' }, gap: 2, mb: 3 }}>
+        <TextField
+          label="Platform"
+          value={platform}
+          onChange={(event) => setPlatform(event.target.value)}
+          inputProps={{ maxLength: 60 }}
+        />
+        <TextField
+          label="Genre"
+          value={genre}
+          onChange={(event) => setGenre(event.target.value)}
+          inputProps={{ maxLength: 60 }}
+        />
+      </Box>
 
       <Tabs
         value={category}

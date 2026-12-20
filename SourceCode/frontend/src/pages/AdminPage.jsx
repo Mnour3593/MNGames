@@ -40,7 +40,19 @@ const initialProduct = {
   price: '',
   stockQuantity: '',
   imageUrl: '',
+  platform: '',
+  genre: '',
+  releaseDate: '',
+  rating: '',
+  bgImageUrl: '',
+  screenshots: '',
+  trailerUrl: '',
 };
+
+function optionalValue(value) {
+  const trimmed = value.trim();
+  return trimmed || null;
+}
 
 function requestMessage(error, fallback) {
   return error.response?.data?.message || fallback;
@@ -79,6 +91,13 @@ function AddProductForm({ onCreated, notify }) {
         price,
         stockQuantity,
         imageUrl: form.imageUrl.trim(),
+        platform: optionalValue(form.platform),
+        genre: optionalValue(form.genre),
+        releaseDate: optionalValue(form.releaseDate),
+        rating: form.rating.trim() ? Number(form.rating) : null,
+        bgImageUrl: optionalValue(form.bgImageUrl),
+        screenshots: optionalValue(form.screenshots),
+        trailerUrl: optionalValue(form.trailerUrl),
       });
       onCreated(response.data);
       setForm(initialProduct);
@@ -148,6 +167,60 @@ function AddProductForm({ onCreated, notify }) {
           value={form.imageUrl}
           onChange={handleChange}
           type="url"
+        />
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+          <TextField
+            name="platform"
+            label="Platform (optional)"
+            value={form.platform}
+            onChange={handleChange}
+            inputProps={{ maxLength: 60 }}
+          />
+          <TextField
+            name="genre"
+            label="Genre (optional)"
+            value={form.genre}
+            onChange={handleChange}
+            inputProps={{ maxLength: 60 }}
+          />
+          <TextField
+            name="releaseDate"
+            label="Release date (optional)"
+            value={form.releaseDate}
+            onChange={handleChange}
+            type="date"
+            InputLabelProps={{ shrink: true }}
+          />
+          <TextField
+            name="rating"
+            label="IGDB rating (optional)"
+            value={form.rating}
+            onChange={handleChange}
+            type="number"
+            inputProps={{ min: 0, max: 99.9, step: 0.1 }}
+          />
+        </Box>
+        <TextField
+          name="bgImageUrl"
+          label="Background image URL (optional)"
+          value={form.bgImageUrl}
+          onChange={handleChange}
+          inputProps={{ maxLength: 500 }}
+        />
+        <TextField
+          name="screenshots"
+          label="Screenshots (comma-separated local URLs)"
+          value={form.screenshots}
+          onChange={handleChange}
+          multiline
+          minRows={2}
+        />
+        <TextField
+          name="trailerUrl"
+          label="Trailer URL (optional)"
+          value={form.trailerUrl}
+          onChange={handleChange}
+          inputProps={{ maxLength: 500 }}
         />
         <Button type="submit" variant="contained" disabled={submitting} sx={{ alignSelf: 'flex-start' }}>
           {submitting ? 'Adding…' : 'Add Product'}
