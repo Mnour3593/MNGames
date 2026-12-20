@@ -1,0 +1,14 @@
+# Node / React
+node_modules/
+dist/
+.env
+
+# Java / Maven
+target/
+*.class
+
+# Secrets (do NOT push to GitHub)
+firebase-service-account.json
+
+# Local only
+.github/
