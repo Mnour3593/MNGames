@@ -110,9 +110,18 @@ export default function StorefrontPage() {
     [catalog],
   );
   const featuredGame = useMemo(
-    () => catalog
-      .filter((product) => gameCategories.has(product.category) && product.bgImageUrl && product.rating != null)
-      .sort((a, b) => Number(b.rating) - Number(a.rating))[0],
+    () => {
+      const featuredGames = catalog.filter(
+        (product) => gameCategories.has(product.category) && product.bgImageUrl,
+      );
+      const nierAutomata = featuredGames.find(
+        (product) => product.title?.replace(/\s+/g, '').toLowerCase() === 'nier:automata',
+      );
+
+      return nierAutomata ?? featuredGames
+        .filter((product) => product.rating != null)
+        .sort((a, b) => Number(b.rating) - Number(a.rating))[0];
+    },
     [catalog],
   );
   const showFeatured = !category && !search.trim() && !platform && !genre;

@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { Alert, Box, CircularProgress, CssBaseline } from '@mui/material';
+import { Alert, Box, CircularProgress, CssBaseline, Typography } from '@mui/material';
 import { isFirebaseConfigured } from './firebase';
 import Navbar from './components/Navbar';
 import LoginPage from './pages/LoginPage';
@@ -73,6 +73,14 @@ function AppRoutes() {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Box
+        component="footer"
+        sx={{ borderTop: '1px solid', borderColor: 'divider', px: 2, py: 1.5, textAlign: 'center' }}
+      >
+        <Typography variant="caption" color="text.secondary">
+          MNGames — Non-commercial educational project. All product names, trademarks, and artwork belong to their respective owners.
+        </Typography>
+      </Box>
     </>
   );
 }
